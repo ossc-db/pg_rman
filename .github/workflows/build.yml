@@ -4,26 +4,26 @@ on:
   push:
     branches:
       - master
+      - REL_19_STABLE
       - REL_18_STABLE
       - REL_17_STABLE
       - REL_16_STABLE
       - REL_15_STABLE
-      - REL_14_STABLE
   pull_request:
     branches:
       - master
+      - REL_19_STABLE
       - REL_18_STABLE
       - REL_17_STABLE
       - REL_16_STABLE
       - REL_15_STABLE
-      - REL_14_STABLE
 
 jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
-      CACHE_VERSION: 20260112  # to identify cache version
+      CACHE_VERSION: 20261225  # to identify cache version
 
     steps:
     - name: get current branch name
@@ -39,12 +39,12 @@ jobs:
       shell: bash -xe {0}
       run: |
         declare -A versions=(
-          ["master"]="18.1"
-          ["REL_18_STABLE"]="18.1"
-          ["REL_17_STABLE"]="17.7"
-          ["REL_16_STABLE"]="16.11"
-          ["REL_15_STABLE"]="15.15"
-          ["REL_14_STABLE"]="14.20"
+          ["master"]="19.0"
+          ["REL_19_STABLE"]="19.0"
+          ["REL_18_STABLE"]="18.7"
+          ["REL_17_STABLE"]="17.12"
+          ["REL_16_STABLE"]="16.16"
+          ["REL_15_STABLE"]="15.20"
         )
         [ -z "${versions[${{ env.BRANCH }}]}" ] && exit 1         # check if the key exists
         echo "PGVERSION=${versions[${{ env.BRANCH }}]}" >> $GITHUB_ENV
